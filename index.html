@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#120b10">
+<title>For Confidence — From Cid</title>
+<style>
+:root{--bg:#120b10;--panel:#21131b;--rose:#ff789d;--gold:#f4d59a;--cream:#fff3e9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#48202e 0,#1b1018 42%,var(--bg) 80%);color:var(--cream);font-family:Georgia,serif;overflow-x:hidden}
+main{width:min(850px,92%);margin:auto;padding:32px 0 70px}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;position:relative}
+.panel{background:linear-gradient(145deg,#2b1722ee,#180f16f2);border:1px solid #a65a70;border-radius:25px;padding:clamp(24px,6vw,54px);box-shadow:0 20px 70px #0008;width:100%;position:relative;overflow:hidden}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font:12px Arial,sans-serif}
+h1{font-size:clamp(42px,9vw,76px);line-height:1.02;margin:18px 0;color:#ffe2d8;font-weight:normal}
+h2{font-size:clamp(28px,6vw,42px);color:var(--gold);font-weight:normal;margin:0 0 20px}
+p{font-size:18px;line-height:1.8;color:#f5e2df}
+button{border:0;border-radius:30px;padding:14px 24px;background:linear-gradient(100deg,#d94e79,#f49a9e);color:#210d16;font-weight:bold;font-size:15px;cursor:pointer;margin:8px}
+button.secondary{background:transparent;border:1px solid #d98ca2;color:var(--cream)}
+section{margin:28px 0;scroll-margin-top:20px}
+.hidden{display:none}.heart{color:var(--rose);font-size:30px;display:inline-block;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.22);text-shadow:0 0 25px #ff789d}}
+.float{position:fixed;bottom:-40px;z-index:0;pointer-events:none;animation:rise linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.content{position:relative;z-index:1}
+.note{border-left:2px solid var(--rose);padding-left:18px;margin:25px 0}
+.poem{text-align:center;font-style:italic;white-space:pre-line}
+footer{text-align:center;color:#c8aeb7;padding:30px 0;font:13px Arial,sans-serif}
+#answer{max-width:320px;width:100%;padding:13px;border-radius:12px;border:1px solid #a65a70;background:#160d13;color:white;font-size:16px}
+</style>
+</head>
+<body>
+<main class="content">
+<section class="hero">
+ <div class="panel">
+  <div class="eyebrow">A little Christmas surprise</div>
+  <div class="heart">♥</div>
+  <h1>For Confidence</h1>
+  <p>Some people make ordinary days feel a little brighter.<br>This little surprise is for one of them.</p>
+  <p style="color:var(--gold)">With affection, from Cid</p>
+  <button onclick="document.querySelector('#unlock').scrollIntoView({behavior:'smooth'})">Open your surprise</button>
+ </div>
+</section>
+<section id="unlock" class="panel">
+ <div class="eyebrow">Before the surprise</div>
+ <h2>A little question…</h2>
+ <p>What makes a thoughtful gift special?</p>
+ <input id="answer" aria-label="Your answer" placeholder="Type anything that comes to mind">
+ <p><button onclick="unlock()">Continue</button></p>
+ <p id="hint" class="hidden" style="color:var(--gold)">It's the thought and care behind it. Come on in ♥</p>
+</section>
+<section id="letter" class="panel hidden">
+ <div class="eyebrow">A note from Cid</div><h2>Dear Confidence,</h2>
+ <p>I wanted to make something that would bring a little warmth to your Christmas. No big occasion is needed to remind someone that they are appreciated.</p>
+ <p>Your presence can make a moment brighter, and I hope this small surprise gives you a reason to smile. May your days be filled with peace, laughter, kind people and beautiful memories.</p>
+ <p>Thank you for being you. I hope this season treats you gently and brings you many reasons to be happy.</p>
+ <div class="note"><p>Wishing you a lovely Christmas and a wonderful year ahead.</p><p>— Cid ♥</p></div>
+</section>
+<section id="poem" class="panel hidden">
+ <div class="eyebrow">A few words for you</div><h2>If I Could Explain You</h2>
+ <p class="poem">If I could wrap a feeling up<br>And place it underneath the tree,<br>I'd choose the warmth of brighter days<br>And all the joy you bring to me.<br><br>May every star remind you<br>That good things still can come your way,<br>And may your heart find little reasons<br>To feel appreciated every day.</p>
+</section>
+<section id="final" class="panel hidden" style="text-align:center">
+ <div class="heart">♥</div><div class="eyebrow">One last thing</div>
+ <h2>Merry Christmas, Confidence</h2>
+ <p>May your Christmas be peaceful, your smile be frequent, and the coming year be full of good surprises.</p>
+ <p style="color:var(--gold)">With love and warm wishes,<br><strong>Cid</strong></p>
+ <button onclick="burst()">Send a little more love ♥</button>
+</section>
+<footer>Made with care · From Cid to Confidence</footer>
+</main>
+<script>
+function unlock(){
+ const value=document.getElementById('answer').value.trim();
+ if(!value){document.getElementById('hint').classList.remove('hidden');}
+ ['letter','poem','final'].forEach(id=>document.getElementById(id).classList.remove('hidden'));
+ document.getElementById('letter').scrollIntoView({behavior:'smooth'});
+}
+function burst(){for(let i=0;i<24;i++)setTimeout(heart, i*55)}
+function heart(){
+ const el=document.createElement('div');el.className='float';el.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];
+ el.style.left=Math.random()*100+'vw';el.style.fontSize=(16+Math.random()*24)+'px';el.style.animationDuration=(5+Math.random()*5)+'s';
+ document.body.appendChild(el);setTimeout(()=>el.remove(),10500);
+}
+setInterval(()=>{if(Math.random()>.35)heart()},1100);
+</script>
+</body></html>
